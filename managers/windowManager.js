@@ -1,7 +1,8 @@
+import runningApps from "./runningApps.js";
 export default class windowManager {
     constructor(parameters) {
         this.top_index = 0;
-        this.runningApps = new Map();
+        this.runningApps = runningApps;
         this.defaultAppData = {
             id: "name",
             status: "running",
@@ -12,7 +13,7 @@ export default class windowManager {
         }
     }
 
-    openApp(app = "test") {
+    openApp(app = "notes") {
         let desktop = document.getElementById('desktop');
         console.log('opening ' + app);
         console.log(this.runningApps);
