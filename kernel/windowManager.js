@@ -1,0 +1,249 @@
+export default class windowManager {
+    constructor(parameters) {
+        this.top_index = 0;
+        this.runningApps = new Map();
+        this.defaultAppData = {
+            id: "name",
+            status: "running",
+            // status: "running|minimized|closed",
+            memory: 20, // simulated memory
+            windowRef: document.body,
+            appIcon: document.body
+        }
+    }
+
+    openApp(app = "test") {
+        let desktop = document.getElementById('desktop');
+        console.log('opening ' + app);
+        console.log(this.runningApps);
+
+
+        if (this.runningApps.has(app)) {
+            console.log(app + ' is already open');
+
+            if (this.runningApps.get(app).status == 'minimized') {
+                console.log(app + ' is in miminized state');
+                this.minimizeApp(app);
+                console.log(app + ' unminimized');
+
+            } else {
+                console.log(app + ' is not in miminized state. Need to up the Z index.');
+                this.top_index++;
+                this.runningApps.get(app).windowRef.style.zIndex = this.top_index;
+                let activeAppIcons = document.querySelectorAll('.activeApp');
+
+                activeAppIcons.forEach(element => {
+                    element.classList.remove('activeApp');
+                    element.classList.add('minimized');
+                });
+
+                this.runningApps.get(app).appIcon.classList.add('activeApp');
+                this.runningApps.get(app).appIcon.classList.remove('minimized');
+            }
+
+        } else {
+            console.log(app + ' is not running. Preparing to run.');
+            let window = document.createElement('div');
+            window.classList.add('appWindow');
+            let titleBar = document.createElement('div');
+            titleBar.classList.add('titleBar');
+
+            let title = document.createElement('div');
+            title.classList.add('appTitle');
+            title.innerHTML = app;
+            titleBar.appendChild(title);
+
+            let closeBtn = document.createElement('div');
+            closeBtn.classList.add('closeBtn');
+            closeBtn.innerHTML = 'close';
+            titleBar.appendChild(closeBtn);
+            closeBtn.addEventListener('click', () => { this.closeApp(app) });
+
+
+            let minBtn = document.createElement('div');
+            minBtn.classList.add('minBtn');
+            minBtn.innerHTML = 'min';
+            titleBar.appendChild(minBtn);
+            minBtn.addEventListener('click', () => { this.minimizeApp(app) });
+
+
+            window.appendChild(titleBar);
+
+            let appBody = document.createElement('div');
+            appBody.classList.add('appBody');
+            appBody.innerHTML = app;
+            window.appendChild(appBody);
+
+            let resizeTrigger = document.createElement('div');
+            resizeTrigger.classList.add('resizeTrigger');
+            window.appendChild(resizeTrigger);
+
+            this.top_index++;
+            window.style.zIndex = this.top_index;
+            window.setAttribute('id', app);
+
+            let appData = { ...this.defaultAppData };
+            appData.status = "running";
+            appData.windowRef = window;
+            appData.appIcon = event.target;
+
+            let activeAppIcons = document.querySelectorAll('.activeApp');
+
+            activeAppIcons.forEach(element => {
+                element.classList.remove('activeApp');
+                element.classList.add('minimized');
+            });
+            event.target.classList.add('activeApp');
+
+            console.log('setting in running app ', app, appData);
+
+            this.runningApps.set(app, appData);
+            window.addEventListener('click', () => { this.openApp(app) });
+            desktop.appendChild(window);
+
+            console.log(this.runningApps);
+            console.log(app + 'is now running.');
+
+            // titleBar.addEventListener('mousedown',(e)=>{e.preventDefault();e.stopPropagation(); console.log('test');makeDraggable(window,titleBar);
+            // })
+            this.makeDraggable(window, titleBar);
+            // this.makeResizable(window,resizeTrigger);
+        }
+    }
+    closeApp(app) {
+        console.log('closing ' + app);
+        console.log(this.runningApps);
+
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        // desktop.remove(this.runningApps.get(app).appWindow);
+        this.runningApps.get(app).appIcon.classList.remove('activeApp');
+        this.runningApps.get(app).appIcon.classList.remove('minimized');
+        this.runningApps.get(app).windowRef.remove();
+        this.runningApps.delete(app);
+        console.log(this.runningApps);
+        console.log('closing ' + app);
+    }
+    minimizeApp(app) {
+        console.log('miinimizing ' + app);
+        console.log(this.runningApps);
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        // desktop.remove(this.runningApps.get(app).appWindow);
+
+
+        if (this.runningApps.get(app).status == 'minimized') {
+            let activeAppIcons = document.querySelectorAll('.activeApp');
+
+            activeAppIcons.forEach(element => {
+                element.classList.remove('activeApp');
+                element.classList.add('minimized');
+            });
+            this.runningApps.get(app).status = 'running';
+        } else {
+            this.runningApps.get(app).status = 'minimized';
+        }
+
+        this.runningApps.get(app).windowRef.classList.toggle('minimized');
+        this.runningApps.get(app).appIcon.classList.toggle('activeApp');
+        this.runningApps.get(app).appIcon.classList.toggle('minimized');
+
+        console.log(this.runningApps);
+        console.log('minimized ' + app);
+    }
+
+    // Drag functionality
+    makeDraggable(el, handle) {
+
+        let offsetX = 0, offsetY = 0, startX = 0, startY = 0;
+        console.log(el);
+        console.log(handle);
+
+
+
+
+        handle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log("mousedown");
+
+            let parent = el.parentNode;
+
+
+            startX = e.clientX;
+            startY = e.clientY;
+            offsetX = el.offsetLeft;
+            offsetY = el.offsetTop;
+            console.log("was here" + startX + " " + startY);
+
+
+            function onMouseMove(e) {
+
+                let dx = e.clientX - startX;
+                let dy = e.clientY - startY;
+
+                let newx = offsetX + dx;
+                let newy = offsetY + dy;
+
+
+
+                if (newx > parent.offsetWidth - el.offsetWidth) {
+                    newx = parent.offsetWidth - el.offsetWidth;
+                    //prevents putting the window outside of desktop
+                } else if (newx < 0) {
+                    newx = 0;
+                }
+                if (newy > parent.offsetHeight - el.offsetHeight) {
+                    newy = parent.offsetHeight - el.offsetHeight;
+                    //prevents putting the window outside of desktop
+                } else if (newy < 0) {
+                    newy = 0;
+                }
+
+                el.style.left = newx + 'px';
+                el.style.top = newy + 'px';
+            }
+
+            function onMouseUp() {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+    }
+
+    // Resize functionality
+    makeResizable(el, handle) {
+        let startX = 0, startY = 0, startWidth = 0, startHeight = 0;
+
+        handle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            startX = e.clientX;
+            startY = e.clientY;
+            startWidth = el.offsetWidth;
+            startHeight = el.offsetHeight;
+
+            function onMouseMove(e) {
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                el.style.width = startWidth + dx + 'px';
+                el.style.height = startHeight + dy + 'px';
+            }
+
+            function onMouseUp() {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+    }
+}
+
