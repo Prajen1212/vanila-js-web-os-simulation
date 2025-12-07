@@ -1,2 +1,2 @@
-import windowManager from "/kernel/windowManager.js";
+import windowManager from "/managers/windowManager.js";
 window.wm = new windowManager();

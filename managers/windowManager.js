@@ -1,4 +1,9 @@
-import runningApps from "./runningApps.js";
+import runningApps from "../kernel/runningApps.js";
+import installedApps from "../kernel/appsRegistry.js";
+import appManager from "./appManager.js";
+
+const am = new appManager();
+
 export default class windowManager {
     constructor(parameters) {
         this.top_index = 0;
@@ -13,7 +18,12 @@ export default class windowManager {
         }
     }
 
-    openApp(app = "notes") {
+    async openApp(app) {
+        if (!installedApps.has(app)) {
+            console.log(app + " doesnot exists");
+            return;
+        }
+
         let desktop = document.getElementById('desktop');
         console.log('opening ' + app);
         console.log(this.runningApps);
@@ -70,10 +80,8 @@ export default class windowManager {
 
             window.appendChild(titleBar);
 
-            let appBody = document.createElement('div');
-            appBody.classList.add('appBody');
-            appBody.innerHTML = app;
-            window.appendChild(appBody);
+
+
 
             let resizeTrigger = document.createElement('div');
             resizeTrigger.classList.add('resizeTrigger');
@@ -83,7 +91,7 @@ export default class windowManager {
             window.style.zIndex = this.top_index;
             window.setAttribute('id', app);
 
-            let appData = { ...this.defaultAppData };
+            let appData = { ...installedApps.get(app) };
             appData.status = "running";
             appData.windowRef = window;
             appData.appIcon = event.target;
@@ -96,9 +104,20 @@ export default class windowManager {
             });
             event.target.classList.add('activeApp');
 
-            console.log('setting in running app ', app, appData);
 
             this.runningApps.set(app, appData);
+
+            //this content will be provided by app manager calling the openapp()
+            // let appBody = document.createElement('div');
+            // appBody.classList.add('appBody');
+            // appBody.innerHTML = app;
+            let instance = await am.launch(app);
+            window.appendChild(instance.content());
+            console.log(instance);
+            console.log('object');
+            
+
+
             window.addEventListener('click', () => { this.openApp(app) });
             desktop.appendChild(window);
 
