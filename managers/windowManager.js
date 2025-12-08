@@ -56,6 +56,8 @@ export default class windowManager {
             console.log(app + ' is not running. Preparing to run.');
             let window = document.createElement('div');
             window.classList.add('appWindow');
+            window.style.height= installedApps.get(app).height+"px";
+            window.style.width= installedApps.get(app).width+"px";
             let titleBar = document.createElement('div');
             titleBar.classList.add('titleBar');
 
@@ -83,9 +85,25 @@ export default class windowManager {
 
 
 
-            let resizeTrigger = document.createElement('div');
-            resizeTrigger.classList.add('resizeTrigger');
-            window.appendChild(resizeTrigger);
+            let resizeTriggerRight = document.createElement('div');
+            resizeTriggerRight.classList.add('resizeTrigger');
+            resizeTriggerRight.classList.add('right');
+            window.appendChild(resizeTriggerRight);
+
+            let resizeTriggerLeft = document.createElement('div');
+            resizeTriggerLeft.classList.add('resizeTrigger');
+            resizeTriggerLeft.classList.add('left');
+            window.appendChild(resizeTriggerLeft);
+
+            let resizeTriggerBottom = document.createElement('div');
+            resizeTriggerBottom.classList.add('resizeTrigger');
+            resizeTriggerBottom.classList.add('bottom');
+            window.appendChild(resizeTriggerBottom);
+
+            let resizeTriggerTop = document.createElement('div');
+            resizeTriggerTop.classList.add('resizeTrigger');
+            resizeTriggerTop.classList.add('top');
+            window.appendChild(resizeTriggerTop);
 
             this.top_index++;
             window.style.zIndex = this.top_index;
@@ -127,7 +145,10 @@ export default class windowManager {
             // titleBar.addEventListener('mousedown',(e)=>{e.preventDefault();e.stopPropagation(); console.log('test');makeDraggable(window,titleBar);
             // })
             this.makeDraggable(window, titleBar);
-            // this.makeResizable(window,resizeTrigger);
+            this.makeResizable(window,resizeTriggerTop,appData);
+            this.makeResizable(window,resizeTriggerBottom,appData);
+            this.makeResizable(window,resizeTriggerRight,appData);
+            this.makeResizable(window,resizeTriggerLeft,appData);
         }
     }
     closeApp(app) {
@@ -239,8 +260,10 @@ export default class windowManager {
     }
 
     // Resize functionality
-    makeResizable(el, handle) {
+    makeResizable(el, handle,appData) {
         let startX = 0, startY = 0, startWidth = 0, startHeight = 0;
+        let parent = el.parentNode;
+
 
         handle.addEventListener('mousedown', (e) => {
             e.preventDefault();
@@ -252,8 +275,29 @@ export default class windowManager {
             function onMouseMove(e) {
                 const dx = e.clientX - startX;
                 const dy = e.clientY - startY;
-                el.style.width = startWidth + dx + 'px';
-                el.style.height = startHeight + dy + 'px';
+
+                let newWidth = startWidth+ dx;
+                let newHeight = startHeight+ dy;
+
+                console.log('i want this');
+                console.log(appData);
+                
+                
+                
+                 if (newWidth >= (parent.offsetWidth- 16)) {
+                    newWidth = (parent.offsetWidth - 16);
+                    //prevents putting the window outside of desktop
+                } else if (newWidth < appData.width) {
+                    newWidth = appData.width;
+                }
+                if (newHeight >= (parent.offsetHeight - 16)) {
+                    newHeight = (parent.offsetHeight - 16);
+                    //prevents putting the window outside of desktop
+                } else if (newHeight <  appData.height) {
+                    newHeight = appData.height;
+                }
+                el.style.width = newWidth + 'px';
+                el.style.height = newHeight + 'px';
             }
 
             function onMouseUp() {

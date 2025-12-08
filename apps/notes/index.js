@@ -32,9 +32,23 @@ export default class notes{
     rebuild(){
          let container = document.getElementById('notesBody');
          container.innerHTML= '';
-         this.notes.forEach(element => {
+         this.notes.forEach((element, index) => {
             let note = document.createElement("div");
-            note.innerHTML = element;
+            note.setAttribute('id',"note_"+index);
+            let message = document.createElement('p');
+            message.innerHTML = element;
+            let deleteBtn = document.createElement('div');
+            deleteBtn.setAttribute('note_index',index);
+            deleteBtn.innerHTML = "X";
+            deleteBtn.addEventListener('click',(e)=>{
+                let note_index = e.target.getAttribute('note_index');
+                console.log(note_index);
+                this.notes.splice(index,1);
+                this.rebuild();
+                
+            });
+            note.appendChild(message);
+            note.appendChild(deleteBtn);
             container.appendChild(note);
          });
         let form = document.createElement('form');
