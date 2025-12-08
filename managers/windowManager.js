@@ -130,7 +130,7 @@ export default class windowManager {
             // appBody.classList.add('appBody');
             // appBody.innerHTML = app;
             let instance = await am.launch(app);
-            window.appendChild(instance.content());
+            window.appendChild(await instance.content());
             console.log(instance);
             console.log('object');
             
