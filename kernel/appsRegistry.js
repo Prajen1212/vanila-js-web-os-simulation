@@ -20,6 +20,13 @@ const installedApps = new Map([
         icon: 'apps/Browser/assets/icons/notes.png',
         entry: 'apps/Browser/index.js', // optional, for dynamic loading
         width: 300, height: 300
+    }],
+     ['fileExplorer' ,{
+        id: 'fileExplorer',
+        name: 'File Explorer',
+        icon: 'apps/fileExplorer/assets/icons/notes.png',
+        entry: 'apps/fileExplorer/index.js', // optional, for dynamic loading
+        width: 500, height: 500
     }]
 ],
     
