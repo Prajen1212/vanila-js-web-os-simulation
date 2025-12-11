@@ -1,2 +1,5 @@
 import windowManager from "/managers/windowManager.js";
-window.wm = new windowManager();
+import desktopManager from "/managers/desktopManager/index.js";
+// window.wm = new windowManager();
+window.dm = new desktopManager();
+dm.init();

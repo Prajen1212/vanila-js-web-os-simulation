@@ -1,18 +1,5 @@
-    body {
-        height: 80vh;
-        width: 80vw;
-        overflow: hidden;
-    }
 
-    #desktop {
-        position: relative;
-        height: 80vh;
-        width: 100%;
-        border: 1px solid black;
-        overflow: hidden;
-    }
-
-    #desktop div.appWindow {
+    div.appWindow {
         position: absolute;
         width: 200px;
         height: 200px;
@@ -27,7 +14,7 @@
         flex-direction: column;
     }
 
-    #desktop .appWindow .titleBar {
+ .appWindow .titleBar {
         position: relative;
         width: 100%;
         display: flex;
@@ -36,31 +23,31 @@
     .d-none{
         display: none;
     }
-    #desktop .appWindow .resizeTrigger {
+     .appWindow .resizeTrigger {
         position: absolute;
         background-color: transparent;
     }
 
-    #desktop .appWindow .resizeTrigger.left {
+     .appWindow .resizeTrigger.left {
         left: -10px;
         top: 0;
         width: 10px;
         height: 100%;
     }
 
-    #desktop .appWindow .resizeTrigger.right {
+     .appWindow .resizeTrigger.right {
         right: -10px;
         top: 0;
         width: 10px;
         height: 100%;
     }
 
-    #desktop .appWindow .resizeTrigger.top {
+     .appWindow .resizeTrigger.top {
         top: -10px;
         width: calc(100% + 20px);
         height: 10px;
     }
-    #desktop .appWindow .resizeTrigger.bottom {
+     .appWindow .resizeTrigger.bottom {
         bottom: -10px;
         width: calc(100% + 20px);
         height: 10px;

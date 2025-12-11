@@ -284,14 +284,14 @@ export default class windowManager {
                 
                 
                 
-                 if (newWidth >= (parent.offsetWidth- 16)) {
-                    newWidth = (parent.offsetWidth - 16);
+                 if (newWidth >= (parent.offsetWidth)) {
+                    newWidth = (parent.offsetWidth);
                     //prevents putting the window outside of desktop
                 } else if (newWidth < appData.width) {
                     newWidth = appData.width;
                 }
-                if (newHeight >= (parent.offsetHeight - 16)) {
-                    newHeight = (parent.offsetHeight - 16);
+                if (newHeight >= (parent.offsetHeight)) {
+                    newHeight = (parent.offsetHeight);
                     //prevents putting the window outside of desktop
                 } else if (newHeight <  appData.height) {
                     newHeight = appData.height;
