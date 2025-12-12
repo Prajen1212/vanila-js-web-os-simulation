@@ -6,11 +6,13 @@ export default class Docker {
 
     render() {
         let appsMenu = '';
+        let count = 1;
         for (const [key, value] of installedApps) {
-            appsMenu += `<a href="#" data-app="safari-window" class="dock-icon relative" app = `+key+`><img src="`+value.icon+`"
+            appsMenu += `<a href="#" id= icon_`+count+` data-app="safari-window" class="dock-icon relative" app = `+key+`><img src="`+value.icon+`"
                         class="w-10 h-10 sm:w-12 sm:h-12">
                     <div class="active-indicator"></div>
                 </a>`;
+                count++;
         }
         return `
        <footer id="docker" class="fixed bottom-0 left-0 right-0 h-28 flex justify-center items-end z-40 p-2 pointer-events-none">

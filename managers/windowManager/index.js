@@ -79,7 +79,7 @@ export default class windowManager {
             let minBtn = document.createElement('div');
             minBtn.classList.add('minBtn');
             minBtn.classList.add('w-3', 'h-3', 'bg-yellow-500', 'rounded-full', 'hover:bg-yellow-400');
-
+            minBtn.addEventListener('click', (e) => { this.minimizeApp(app) });
 
 
             // minBtn.innerHTML = 'min';
@@ -88,7 +88,7 @@ export default class windowManager {
             let maxBtn = document.createElement('div');
             maxBtn.classList.add('w-3', 'h-3', 'bg-green-500', 'rounded-full', 'hover:bg-green-400');
             titleBar.appendChild(maxBtn);
-            maxBtn.addEventListener('click', (e) => { this.maximizeApp(app,e) });
+            maxBtn.addEventListener('click', (e) => { this.maximizeApp(app, e) });
 
 
             window.appendChild(titleBar);
@@ -189,6 +189,8 @@ export default class windowManager {
         this.runningApps.get(app).windowRef.remove();
         this.runningApps.delete(app);
         console.log(this.runningApps);
+        document.getElementById('docker').classList.remove('bottom-out');
+
         console.log('closing ' + app);
     }
     minimizeApp(app) {
@@ -216,56 +218,60 @@ export default class windowManager {
         this.runningApps.get(app).windowRef.classList.toggle('minimized');
         this.runningApps.get(app).appIcon.classList.toggle('activeApp');
         this.runningApps.get(app).appIcon.classList.toggle('minimized');
+        this.runningApps.get(app).windowRef.style.bottom = "";
+        this.runningApps.get(app).windowRef.classList.toggle('bottom-0');
+        console.log('offset');
+        // let iconOffsetX = this.runningApps.get(app).appIcon.getBoundingClientRect();
+        let iconBound = this.runningApps.get(app).appIcon.getBoundingClientRect();
+        let windowBound = this.runningApps.get(app).windowRef.getBoundingClientRect();
+        console.log(iconBound.left, windowBound.left);
 
+        if (this.runningApps.get(app).windowRef.style.transform) {
+            this.runningApps.get(app).windowRef.style.removeProperty('transform');
+        } else {
+            this.runningApps.get(app).windowRef.style.removeProperty('transform');
+
+            this.runningApps.get(app).windowRef.style.transform = `translate(${iconBound.left}px, ${iconBound.top}px) scale(0.2)`;
+            // this.runningApps.get(app).windowRef.style.left = iconOffsetX+"px";
+        }
         console.log(this.runningApps);
         console.log('minimized ' + app);
     }
-    maximizeApp(app,event) {
+    maximizeApp(app, event) {
 
         event.preventDefault();
         event.stopPropagation();
-
-        // desktop.remove(this.runningApps.get(app).appWindow);
-
-        // if (this.runningApps.get(app).status != 'minimized') {
-        //     let activeAppIcons = document.querySelectorAll('.activeApp');
-
-        //     activeAppIcons.forEach(element => {
-        //         element.classList.remove('activeApp');
-        //         element.classList.add('minimized');
-        //     });
-        //     this.runningApps.get(app).status = 'running';
-        // }
-        // else {
-        //     this.runningApps.get(app).status = 'minimized';
-        // }
 
         let parent = this.runningApps.get(app).windowRef.parentElement;
         let window = this.runningApps.get(app).windowRef;
         let docker = document.getElementById('docker');
         console.log(docker);
-        
+
         if (window.offsetHeight == parent.offsetHeight && window.offsetWidth == parent.offsetWidth) {
             window.classList.remove('top-0');
+            window.classList.remove('left-0');
             docker.classList.remove('bottom-out');
             console.log(docker);
-            
-            window.style.height = this.runningApps.get(app).height+"px";
-            window.style.width = this.runningApps.get(app).width+"px";
+
+            window.style.height = this.runningApps.get(app).height + "px";
+            window.style.width = this.runningApps.get(app).width + "px";
             console.log('making max ' + app);
         } else {
             docker.classList.add('bottom-out');
             console.log(docker);
+            window.style.left = '';
+            window.style.top = '';
             window.classList.add('top-0');
-            window.style.height = parent.offsetHeight+"px";
-            window.style.width = parent.offsetWidth+"px";
+            window.classList.add('left-0');
+            window.style.height = parent.offsetHeight + "px";
+            window.style.width = parent.offsetWidth + "px";
             console.log('making biggger ' + app);
         }
         console.log(window);
-        
 
 
-        
+
+
     }
     // Drag functionality
     makeDraggable(el, handle) {

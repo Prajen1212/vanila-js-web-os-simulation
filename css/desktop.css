@@ -106,18 +106,15 @@
             bottom: -8px;
             left: 50%;
             transform: translateX(-50%);
-            width: 6px;
-            height: 6px;
+            width: 0px;
+            height: 0.2rem;
             background-color: rgba(230, 230, 255, 0.9);
             border-radius: 9999px;
             box-shadow: 0 0 5px rgba(200, 200, 255, 0.8);
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity,width 0.3s ease;
         }
 
-        .active-indicator.visible {
-            opacity: 1;
-        }
 
         @keyframes jiggle {
 
