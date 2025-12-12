@@ -13,7 +13,7 @@ export default class Docker {
                 </a>`;
         }
         return `
-       <footer class="fixed bottom-0 left-0 right-0 h-28 flex justify-center items-end z-40 p-2 pointer-events-none">
+       <footer id="docker" class="fixed bottom-0 left-0 right-0 h-28 flex justify-center items-end z-40 p-2 pointer-events-none">
             <div id="dock-container"
                 class="simple-glass p-2 rounded-2xl flex items-end space-x-1 sm:space-x-2 pointer-events-auto">
                 `+appsMenu+`

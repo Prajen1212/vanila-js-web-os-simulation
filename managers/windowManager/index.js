@@ -1,6 +1,6 @@
-import runningApps from "../kernel/runningApps.js";
-import installedApps from "../kernel/appsRegistry.js";
-import appManager from "./appManager.js";
+import runningApps from "../../../kernel/runningApps.js";
+import installedApps from "../../../kernel/appsRegistry.js";
+import appManager from "../appManager.js";
 
 const am = new appManager();
 
@@ -55,29 +55,40 @@ export default class windowManager {
         } else {
             console.log(app + ' is not running. Preparing to run.');
             let window = document.createElement('div');
-            window.classList.add('appWindow');
-            window.style.height= installedApps.get(app).height+"px";
-            window.style.width= installedApps.get(app).width+"px";
+            window.classList.add('appWindow', 'app-window', 'liquid-glass');
+            window.style.height = installedApps.get(app).height + "px";
+            window.style.width = installedApps.get(app).width + "px";
+
+
+
             let titleBar = document.createElement('div');
             titleBar.classList.add('titleBar');
 
-            let title = document.createElement('div');
-            title.classList.add('appTitle');
-            title.innerHTML = app;
-            titleBar.appendChild(title);
+            // let title = document.createElement('div');
+            // title.classList.add('appTitle');
+            // title.innerHTML = app;
+            // titleBar.appendChild(title);
 
             let closeBtn = document.createElement('div');
-            closeBtn.classList.add('closeBtn');
-            closeBtn.innerHTML = 'close';
+            closeBtn.classList.add('closeBtn', 'close-btn', 'w-3', 'h-3', 'bg-red-500', 'rounded-full', 'hover:bg-red-400');
+            // closeBtn.innerHTML = 'close';
             titleBar.appendChild(closeBtn);
             closeBtn.addEventListener('click', () => { this.closeApp(app) });
 
 
             let minBtn = document.createElement('div');
             minBtn.classList.add('minBtn');
-            minBtn.innerHTML = 'min';
+            minBtn.classList.add('w-3', 'h-3', 'bg-yellow-500', 'rounded-full', 'hover:bg-yellow-400');
+
+
+
+            // minBtn.innerHTML = 'min';
             titleBar.appendChild(minBtn);
-            minBtn.addEventListener('click', () => { this.minimizeApp(app) });
+
+            let maxBtn = document.createElement('div');
+            maxBtn.classList.add('w-3', 'h-3', 'bg-green-500', 'rounded-full', 'hover:bg-green-400');
+            titleBar.appendChild(maxBtn);
+            maxBtn.addEventListener('click', (e) => { this.maximizeApp(app,e) });
 
 
             window.appendChild(titleBar);
@@ -130,10 +141,12 @@ export default class windowManager {
             // appBody.classList.add('appBody');
             // appBody.innerHTML = app;
             let instance = await am.launch(app);
-            window.appendChild(await instance.content());
+            let appBody = await instance.content();
+            appBody.classList.add('appBody');
+            window.appendChild(appBody);
             console.log(instance);
             console.log('object');
-            
+
 
 
             window.addEventListener('click', () => { this.openApp(app) });
@@ -144,11 +157,22 @@ export default class windowManager {
 
             // titleBar.addEventListener('mousedown',(e)=>{e.preventDefault();e.stopPropagation(); console.log('test');makeDraggable(window,titleBar);
             // })
+
+            let glassEffect = document.createElement('div');
+            glassEffect.classList.add('glass-effect', 'rounded-xl');
+            window.appendChild(glassEffect);
+            let glassTint = document.createElement('div');
+            glassTint.classList.add('glass-tint', 'rounded-xl');
+            window.appendChild(glassTint);
+            let glassShine = document.createElement('div');
+            glassShine.classList.add('glass-shine', 'rounded-xl');
+            window.appendChild(glassShine);
+
             this.makeDraggable(window, titleBar);
-            this.makeResizable(window,resizeTriggerTop,appData);
-            this.makeResizable(window,resizeTriggerBottom,appData);
-            this.makeResizable(window,resizeTriggerRight,appData);
-            this.makeResizable(window,resizeTriggerLeft,appData);
+            this.makeResizable(window, resizeTriggerTop, appData);
+            this.makeResizable(window, resizeTriggerBottom, appData);
+            this.makeResizable(window, resizeTriggerRight, appData);
+            this.makeResizable(window, resizeTriggerLeft, appData);
         }
     }
     closeApp(app) {
@@ -196,7 +220,53 @@ export default class windowManager {
         console.log(this.runningApps);
         console.log('minimized ' + app);
     }
+    maximizeApp(app,event) {
 
+        event.preventDefault();
+        event.stopPropagation();
+
+        // desktop.remove(this.runningApps.get(app).appWindow);
+
+        // if (this.runningApps.get(app).status != 'minimized') {
+        //     let activeAppIcons = document.querySelectorAll('.activeApp');
+
+        //     activeAppIcons.forEach(element => {
+        //         element.classList.remove('activeApp');
+        //         element.classList.add('minimized');
+        //     });
+        //     this.runningApps.get(app).status = 'running';
+        // }
+        // else {
+        //     this.runningApps.get(app).status = 'minimized';
+        // }
+
+        let parent = this.runningApps.get(app).windowRef.parentElement;
+        let window = this.runningApps.get(app).windowRef;
+        let docker = document.getElementById('docker');
+        console.log(docker);
+        
+        if (window.offsetHeight == parent.offsetHeight && window.offsetWidth == parent.offsetWidth) {
+            window.classList.remove('top-0');
+            docker.classList.remove('bottom-out');
+            console.log(docker);
+            
+            window.style.height = this.runningApps.get(app).height+"px";
+            window.style.width = this.runningApps.get(app).width+"px";
+            console.log('making max ' + app);
+        } else {
+            docker.classList.add('bottom-out');
+            console.log(docker);
+            window.classList.add('top-0');
+            window.style.height = parent.offsetHeight+"px";
+            window.style.width = parent.offsetWidth+"px";
+            console.log('making biggger ' + app);
+        }
+        console.log(window);
+        
+
+
+        
+    }
     // Drag functionality
     makeDraggable(el, handle) {
 
@@ -244,7 +314,6 @@ export default class windowManager {
                 } else if (newy < 0) {
                     newy = 0;
                 }
-
                 el.style.left = newx + 'px';
                 el.style.top = newy + 'px';
             }
@@ -260,7 +329,7 @@ export default class windowManager {
     }
 
     // Resize functionality
-    makeResizable(el, handle,appData) {
+    makeResizable(el, handle, appData) {
         let startX = 0, startY = 0, startWidth = 0, startHeight = 0;
         let parent = el.parentNode;
 
@@ -276,15 +345,15 @@ export default class windowManager {
                 const dx = e.clientX - startX;
                 const dy = e.clientY - startY;
 
-                let newWidth = startWidth+ dx;
-                let newHeight = startHeight+ dy;
+                let newWidth = startWidth + dx;
+                let newHeight = startHeight + dy;
 
                 console.log('i want this');
                 console.log(appData);
-                
-                
-                
-                 if (newWidth >= (parent.offsetWidth)) {
+
+
+
+                if (newWidth >= (parent.offsetWidth)) {
                     newWidth = (parent.offsetWidth);
                     //prevents putting the window outside of desktop
                 } else if (newWidth < appData.width) {
@@ -293,7 +362,7 @@ export default class windowManager {
                 if (newHeight >= (parent.offsetHeight)) {
                     newHeight = (parent.offsetHeight);
                     //prevents putting the window outside of desktop
-                } else if (newHeight <  appData.height) {
+                } else if (newHeight < appData.height) {
                     newHeight = appData.height;
                 }
                 el.style.width = newWidth + 'px';

@@ -1,15 +1,18 @@
 import installedApps from "../../../kernel/appsRegistry.js";
-import windowManager from "/managers/windowManager.js";
+import windowManager from "../windowManager/index.js";
 window.wm = new windowManager();
 import Docker from "./components/docker.js";
 import menuBar from "./components/menuBar.js";
 export default class desktopManager {
     constructor() {
-        this.wallpaper = "../assets/wallpapers/jiraya.jpeg";
+        this.wallpaper = "../assets/wallpapers/jiraya.webp";
+        // this.wallpaper = "../assets/wallpapers/jiraya.jpegwebp;
     }
     init() {
-        console.log("Desktop Init");
+        console.log("Desktop Iwebp");
+        // console.log("Desktop Inwebp;
 
+// 
         // Creating the main div
         let body = document.body;
         let desktop = document.createElement('div');
@@ -31,14 +34,16 @@ export default class desktopManager {
         menus.forEach(element => {
             element.addEventListener('click', (e) => {
                 let dropdownMenus = document.querySelectorAll('.dropdown-menu');
-                dropdownMenus.forEach(dropdown =>{
-                    dropdown.classList.add("hidden-item");
-                });
                 let target = element.getAttribute('data-target');
-                document.getElementById(target).classList.remove("hidden-item");
+                dropdownMenus.forEach(dropdown =>{
+                    if (dropdown !=  document.getElementById(target)) {
+                        dropdown.classList.add("hidden-item");
+                    }
+                });
+                document.getElementById(target).classList.toggle("hidden-item");
                 console.log(target);
-                target.focus();
-                target.select();
+                // target.focus();
+                // target.select();
             });
             element.addEventListener('blur',(e)=>{
                 let dropdownMenus = document.querySelectorAll('.dropdown-menu');

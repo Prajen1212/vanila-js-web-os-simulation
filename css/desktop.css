@@ -14,15 +14,15 @@
      
         .liquid-glass {
             position: relative;
-            overflow: hidden;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+            /* overflow: hidden; */
+            /* box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); */
+            /* transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.5); */
         }
 
         .glass-effect {
             position: absolute;
             inset: 0;
-            z-index: 1;
+            z-index: -3;
             backdrop-filter: blur(8px);
             filter: url(#glass-distortion);
             isolation: isolate;
@@ -31,7 +31,7 @@
         .glass-tint {
             position: absolute;
             inset: 0;
-            z-index: 2;
+            z-index: -2;
             background-image: linear-gradient(to top right, var(--glass-bg-start, rgba(30, 25, 25, 0.4)), var(--glass-bg-end, rgba(30, 25, 25, 0.2)));
             border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
             transition: background-image 0.5s ease, border-color 0.5s ease;
@@ -40,7 +40,7 @@
         .glass-shine {
             position: absolute;
             inset: 0;
-            z-index: 3;
+            z-index: -1;
             box-shadow: inset 1px 1px 1px 0 rgba(255, 255, 255, 0.2), inset -1px -1px 2px 0 rgba(0, 0, 0, 0.2);
         }
 

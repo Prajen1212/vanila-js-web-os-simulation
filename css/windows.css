@@ -1,11 +1,7 @@
 
     div.appWindow {
-        position: absolute;
-        width: 200px;
-        height: 200px;
-        top: 0;
-        background-color: azure;
-        box-shadow: 2px 2px 5px rgb(124, 124, 124);
+        /* position: absolute !important; */
+        top: 32px;
         display: flex;
         justify-content: top;
         align-items: center;
@@ -15,17 +11,30 @@
     }
 
  .appWindow .titleBar {
-        position: relative;
         width: 100%;
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-start;
+        padding: .6rem;
+        gap: 0.2rem;
+
+    }
+    .appWindow .appBody{
+        width: 100%;
+        height: 100%;
     }
     .d-none{
         display: none;
     }
+    div.top-0{
+        top: 0;
+    }
+    footer#docker.bottom-out{
+        bottom: -5rem;
+    }
      .appWindow .resizeTrigger {
         position: absolute;
         background-color: transparent;
+        cursor: ew-resize;
     }
 
      .appWindow .resizeTrigger.left {
