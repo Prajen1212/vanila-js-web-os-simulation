@@ -201,8 +201,6 @@ export default class windowManager {
         event.stopPropagation();
 
         // desktop.remove(this.runningApps.get(app).appWindow);
-
-
         if (this.runningApps.get(app).status == 'minimized') {
             let activeAppIcons = document.querySelectorAll('.activeApp');
 
@@ -214,7 +212,7 @@ export default class windowManager {
         } else {
             this.runningApps.get(app).status = 'minimized';
         }
-
+        document.getElementById('docker').classList.remove('bottom-out')
         this.runningApps.get(app).windowRef.classList.toggle('minimized');
         this.runningApps.get(app).appIcon.classList.toggle('activeApp');
         this.runningApps.get(app).appIcon.classList.toggle('minimized');

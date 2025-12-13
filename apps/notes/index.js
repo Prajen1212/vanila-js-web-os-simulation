@@ -1,71 +1,80 @@
-export default class notes{
-    constructor (){
+class note {
+    constructor(title, description) {
+        this.title = title;
+        this.description = description;
+    }
+}
+export default class notes {
+    constructor() {
         this.name = 'Notes';
         this.notes = [];
     }
-    content(){
+    content() {
         let container = document.createElement('div');
-        container.setAttribute('id','notesBody');
+        container.setAttribute('id', 'notesBody');
         let form = document.createElement('form');
         container.appendChild(form);
+        let input = document.createElement('input');
+        input.required = true;
+        input.type = 'text';
+        input.id = 'title';
+        input.placeholder = 'Title';
+        form.appendChild(input);
         let textarea = document.createElement('textarea');
-        textarea.setAttribute('id','notesTextarea');
+        textarea.setAttribute('id', 'notesTextarea');
         form.appendChild(textarea);
         let button = document.createElement('button');
         button.innerHTML = "Add Note"
-        button.setAttribute('type','submit');
+        button.setAttribute('type', 'submit');
         form.appendChild(button);
 
-        form.addEventListener('submit',(e)=>{
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            console.log('gotsth');
-            this.addNote(textarea.value);
+            let newNote = new note(input.value, textarea.value);
+            this.notes.push(newNote);
+            input.value = textarea.value = '';
+            this.rebuild();
         })
+        let notesBody = document.createElement("div");
+        notesBody.id = "allNotes";
+        container.appendChild(notesBody);
         return container;
 
     }
-    addNote(message){
-        this.notes.push( message);
-        this.rebuild();
-    }
-    rebuild(){
-         let container = document.getElementById('notesBody');
-         container.innerHTML= '';
-         this.notes.forEach((element, index) => {
-            let note = document.createElement("div");
-            note.setAttribute('id',"note_"+index);
+
+    rebuild() {
+        let notesBody = document.getElementById('allNotes');
+        notesBody.innerHTML = '';
+        this.notes.forEach((note, index) => {
+            let noteBody = document.createElement("div");
+            noteBody.setAttribute('id', "note_" + index);
+            noteBody.classList.add('noteBody');
+            let title = document.createElement('h1');
+            title.innerHTML = note.title;
             let message = document.createElement('p');
-            message.innerHTML = element;
+            message.innerHTML = note.description;
             let deleteBtn = document.createElement('div');
-            deleteBtn.setAttribute('note_index',index);
-            deleteBtn.innerHTML = "X";
-            deleteBtn.addEventListener('click',(e)=>{
+            deleteBtn.classList.add('delete');
+            // deleteBtn.innerHTML= 'x';
+            deleteBtn.setAttribute('note_index', index);
+            deleteBtn.classList.add('w-3','h-3','bg-red-500','rounded-full','hover:bg-red-400')
+
+            deleteBtn.addEventListener('click', (e) => {
                 let note_index = e.target.getAttribute('note_index');
                 console.log(note_index);
-                this.notes.splice(index,1);
+                this.notes.splice(index, 1);
+                console.log(this.notes);
                 this.rebuild();
-                
             });
-            note.appendChild(message);
-            note.appendChild(deleteBtn);
-            container.appendChild(note);
-         });
-        let form = document.createElement('form');
-        container.appendChild(form);
-        let textarea = document.createElement('textarea');
-        textarea.setAttribute('id','notesTextarea');
-        form.appendChild(textarea);
-        let button = document.createElement('button');
-        button.innerHTML = "Add Note"
-        button.setAttribute('type','submit');
-        form.appendChild(button);
+            noteBody.appendChild(title);
+            noteBody.appendChild(message);
+            noteBody.appendChild(deleteBtn);
+            notesBody.appendChild(noteBody);
 
-        form.addEventListener('submit',(e)=>{
-            e.preventDefault();
-            e.stopPropagation();
-            console.log('gotsth');
-            this.addNote(textarea.value);
-        })
+            
+        });
+
+       
     }
 }

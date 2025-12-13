@@ -22,9 +22,8 @@ export default class menuBar {
                         </svg>
                     </a>
 
-                    <a href="#" class="nav-item font-bold px-2 py-0.5" data-target="finder-menu">Finder</a>
-                    <a href="#" class="nav-item hover:bg-white/10 rounded px-2 py-0.5" data-target="file-menu">File</a>
-                    <a href="#" class="nav-item hover:bg-white/10 rounded px-2 py-0.5" data-target="edit-menu">Edit</a>
+                    <a href="#" class="nav-item font-bold px-2 py-0.5" data-target="finder-menu">shakyaprajeeen🤍</a>
+                    <a href="#" class="nav-item hover:bg-white/10 rounded px-2 py-0.5 openFinder">File</a>
 
                 </nav>
 
@@ -34,39 +33,18 @@ export default class menuBar {
             </div>
         </header>
         <div id="finder-menu" class="dropdown-menu hidden-item liquid-glass rounded-lg w-56 text-gray-200 "
-            style="top: 35px; left: 60px; z-index: 55;">
+            style="top: 35px; left: 60px; z-index: 55;" tabindex="-1">
             <div class="glass-effect"></div>
             <div class="glass-tint rounded-lg"></div>
             <div class="glass-shine rounded-lg"></div>
             <div class="glass-content p-1"><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white"
+                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white openAbout"
                     data-app="about-window">About This OS</a>
                 <hr class="border-white/10 my-1"><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">Preferences...</a>
+                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white openSetting">Preferences...</a>
             </div>
         </div>
-        <div id="file-menu" class="dropdown-menu hidden-item liquid-glass rounded-lg w-64 text-gray-200 "
-            style="top: 35px; left: 120px; z-index: 55;">
-            <div class="glass-effect"></div>
-            <div class="glass-tint rounded-lg"></div>
-            <div class="glass-shine rounded-lg"></div>
-            <div class="glass-content p-1"><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">New Window</a><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">New Folder</a></div>
-        </div>
-        <div id="edit-menu" class="dropdown-menu hidden-item liquid-glass rounded-lg w-56 text-gray-200 "
-            style="top: 35px; left: 170px; z-index: 55;">
-            <div class="glass-effect"></div>
-            <div class="glass-tint rounded-lg"></div>
-            <div class="glass-shine rounded-lg"></div>
-            <div class="glass-content p-1"><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">Cut</a><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">Copy</a><a href="#"
-                    class="block px-3 py-1 text-sm rounded hover:bg-blue-500 hover:text-white">Paste</a></div>
-        </div>
-        <script>
-
-        </script>
+       
         `;
     }
 }
